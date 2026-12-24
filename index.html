@@ -20,19 +20,21 @@
 
   /* ===== 文案层 ===== */
   #card{position:fixed;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.6s ease .4s;
-    padding:18px 20px;border-radius:16px;
-    background:radial-gradient(120% 120% at 18% 0%,rgba(34,16,38,.55),rgba(8,4,10,.62));
-    border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px);
-    box-shadow:0 18px 44px rgba(0,0,0,.38)}
+    left:50%;top:3.9%;transform:translateX(-50%);width:min(620px,74%);padding-top:8px;
+    text-align:center;padding:0 10px;background:none;border:none;box-shadow:none;backdrop-filter:none}
   #card.show{opacity:1}
   #card .en{
     font-family:"Great Vibes","Brush Script MT",cursive;
-    font-size:clamp(26px,4.4vw,44px);color:var(--cream);
-    text-shadow:0 0 18px rgba(255,158,207,.55),0 0 40px rgba(217,167,255,.3);
-    line-height:1.1;margin-bottom:14px;
+    font-size:clamp(30px,5.6vw,62px);line-height:1.02;letter-spacing:.5px;
+    color:#ffe6b0;
+    background:linear-gradient(180deg,#fff7e0 0%,#ffe0a4 42%,#e6a749 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,198,112,.55)) drop-shadow(0 2px 10px rgba(150,90,20,.35));
   }
-  #card .to{font-size:15px;color:var(--pink);letter-spacing:1px;margin-bottom:12px}
-  #card .lines{font-size:15px;line-height:2.1;color:var(--soft)}
+  #card .en::after{content:"";display:block;margin:12px auto 0;width:min(380px,74%);height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,214,140,.7),transparent)}
+  #card .to{font-size:13.5px;color:var(--pink);letter-spacing:2.4px;margin:11px 0 9px;opacity:.95}
+  #card .lines{font-size:14.5px;line-height:1.95;color:rgba(255,240,247,.92);letter-spacing:.6px}
   #card .lines p{margin:0}
 
   /* 信封按钮（卡片内） */
@@ -93,11 +95,17 @@
     #letterOv .letter{padding:26px 20px 20px;font-size:15px}
     #letterOv .letterWrap{max-height:76vh}
   }
-  @media (min-width:720px){
-    #card{right:9%;top:50%;transform:translateY(-50%);max-width:340px;text-align:left}
-  }
   @media (max-width:719px){
-    #card{left:50%;bottom:9%;transform:translateX(-50%);width:88%;text-align:center}
+    #card{top:2.6%;width:90%}
+    #card .en{font-size:clamp(26px,8.4vw,38px)}
+    #card .en::after{margin-top:9px}
+    #card .to{font-size:12px;margin:8px 0 7px}
+    #card .lines{font-size:13px;line-height:1.85}
+    #hint{display:none}
+    #controls{bottom:14px;gap:8px}
+    #controls button{padding:9px 13px;font-size:12px}
+    #shareBar{bottom:60px;gap:8px;width:min(92%,360px);justify-content:center}
+    #shareBar button{padding:8px 12px;font-size:11.5px;white-space:nowrap}
   }
 
   /* ===== 按钮 ===== */
@@ -110,24 +118,10 @@
   #controls button:active{transform:scale(.96)}
   #controls .primary{background:#ffc4df;color:#381327;border-color:#ffe5f2;box-shadow:0 0 22px #ff69b940}
 
-  /* ===== 开场遮罩 ===== */
-  #veil{
-    position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:22px;
-    background:radial-gradient(circle at 50% 60%,rgba(60,18,40,.55),rgba(7,3,10,.92) 70%);
-    transition:opacity .8s ease;
-  }
-  #veil.hide{opacity:0;pointer-events:none}
-  #veil .hi{font-family:"Great Vibes",cursive;font-size:clamp(34px,6vw,48px);color:var(--cream);text-shadow:0 0 20px rgba(255,158,207,.6)}
-  #veil .sub{font-size:14px;color:rgba(255,217,234,.75);letter-spacing:2px}
-  #startBtn{
-    border:1px solid rgba(255,158,207,.6);background:linear-gradient(135deg,rgba(255,127,184,.25),rgba(217,167,255,.2));
-    color:var(--cream);font-family:inherit;font-size:16px;letter-spacing:2px;
-    padding:14px 34px;border-radius:999px;cursor:pointer;
-    box-shadow:0 0 24px rgba(255,127,184,.25),inset 0 0 18px rgba(255,158,207,.12);
-  }
-  #startBtn:active{transform:scale(.96)}
-  #hint{position:fixed;right:16px;top:14px;z-index:4;font-size:11px;color:rgba(255,217,234,.4)}
+  /* ===== 底部提示 ===== */
+  #hint{position:fixed;right:16px;top:14px;z-index:4;
+    font-size:11px;letter-spacing:1px;color:rgba(255,217,234,.42);white-space:nowrap;
+    transition:opacity 1.4s ease;text-shadow:0 0 10px rgba(0,0,0,.6)}
 
   /* ===== 四周漂浮装饰 ===== */
   .deco{position:fixed;z-index:4;pointer-events:none;opacity:.7;animation:floaty 6s ease-in-out infinite}
@@ -139,7 +133,7 @@
   @keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(5deg)}}
 
   /* ===== 复古拍立得相机 ===== */
-  #polaroid{position:fixed;z-index:5;left:7%;top:30%;width:168px;cursor:pointer;transition:transform .3s ease}
+  #polaroid{position:fixed;z-index:5;left:5.5%;top:33%;width:160px;cursor:pointer;transition:transform .3s ease}
   #polaroid:hover{transform:translateY(-5px) rotate(-2deg)}
   .cam{position:relative;background:linear-gradient(165deg,#fff6fb,#ffd9ec 60%,#f3c2e0);border-radius:18px;padding:18px 16px 14px;box-shadow:0 14px 36px rgba(255,127,184,.30),inset 0 1px 0 #fff}
   .cam .vf{position:absolute;top:-11px;left:22px;width:46px;height:13px;background:#f3c2e0;border-radius:6px 6px 0 0}
@@ -221,10 +215,7 @@
 
   /* ===== 友情主题：传统红绿金覆盖 ===== */
   body[data-theme="friend"]{background:#060d09;--pink:#e8b84a;--pink-deep:#d94a4a;--lilac:#5fb886;--cream:#f4ecd8;--soft:#e8e6df}
-  body[data-theme="friend"] #card{
-    background:radial-gradient(120% 120% at 18% 0%,rgba(16,32,22,.6),rgba(6,12,8,.66));
-    border-color:rgba(232,184,74,.2)}
-  body[data-theme="friend"] #card .en{text-shadow:0 0 18px rgba(232,184,74,.5),0 0 40px rgba(31,122,77,.3)}
+  body[data-theme="friend"] #card .en{filter:drop-shadow(0 0 14px rgba(255,214,140,.5)) drop-shadow(0 2px 10px rgba(20,70,40,.4))}
   body[data-theme="friend"] #card .to{color:var(--pink)}
   body[data-theme="friend"] .cam{background:linear-gradient(165deg,#f6f1e4,#e6d9bd 60%,#d8c69a);box-shadow:0 14px 36px rgba(180,140,60,.3),inset 0 1px 0 #fff}
   body[data-theme="friend"] .cam .vf{background:#d8c69a}
@@ -238,16 +229,25 @@
   body[data-theme="friend"] .mb-body{background:linear-gradient(160deg,#1f7a4d,#14522f)}
   body[data-theme="friend"] .mb-body .note{color:#f4ecd8}
   body[data-theme="friend"] .mb-note{color:#e8b84a}
-  body[data-theme="friend"] #veil{background:radial-gradient(circle at 50% 60%,rgba(30,60,40,.5),rgba(6,13,9,.92) 70%)}
   body[data-theme="friend"] #controls button,body[data-theme="friend"] #shareBar button{border-color:rgba(232,184,74,.4);color:#f4ecd8;background:rgba(20,40,26,.72)}
   body[data-theme="friend"] #controls .primary,body[data-theme="friend"] #shareBar .primary{background:#e8b84a;color:#3a2a08;border-color:#f4d58d;box-shadow:0 0 22px rgba(232,184,74,.35)}
 
   @media (max-width:719px){
-    #polaroid{left:5%;top:18%;width:120px}
+    #polaroid{left:3.5%;top:auto;bottom:118px;width:94px}
     .lens{width:62px;height:62px}
     #photo{width:104px}
     #photo .ph-canvas{height:92px}
     #musicBox{right:5%;bottom:110px;width:60px}
+  }
+  /* ===== 小屏底部排布（最后生效） ===== */
+  @media (max-width:719px){
+    #controls{left:50% !important;bottom:16px !important;gap:8px !important;z-index:8}
+    #controls button{padding:9px 14px !important;font-size:12px !important}
+    #shareBar{left:50% !important;bottom:66px !important;width:auto !important;gap:8px !important;z-index:7}
+    #shareBar button{padding:8px 13px !important;font-size:11.5px !important;white-space:nowrap}
+    #card{top:2.4% !important;width:91% !important}
+    #hint{display:none !important}
+    #polaroid{left:3.5% !important;top:auto !important;bottom:120px !important;width:94px !important}
   }
 </style>
 </head>
@@ -318,12 +318,7 @@
   <button id="reEditBtn">重新定制</button>
 </div>
 
-<div id="veil">
-  <div class="hi">Merry Christmas</div>
-  <div class="sub"></div>
-  <button id="startBtn">点亮圣诞惊喜</button>
-</div>
-<div id="hint">左右拖动旋转 · 松手惯性转动</div>
+<div id="hint">左右拖动旋转 · 轻点树顶看流星雨</div>
 
 <!-- ===== 定制入口 ===== -->
 <div id="setup">
@@ -697,6 +692,20 @@ function drawMountains(time){
     ctx.restore();
     /* 山脊不再描边，靠雪盖表现体积 */
   }
+  /* 山脚小镇灯火 */
+  ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<44;i++){
+    const x=(((i*0.02285+0.013)%1))*W;
+    const y=H*(0.8504+((i*5)%4)*0.0035);
+    const a=.20+.55*Math.abs(Math.sin(time*1.3+i*1.87));
+    const rr=0.85+((i*3)%3)*0.42;
+    const g3=ctx.createRadialGradient(x,y,0,x,y,rr*5);
+    g3.addColorStop(0,hexA('#ffd39a',a*.85));
+    g3.addColorStop(.45,hexA('#ffb469',a*.35));
+    g3.addColorStop(1,hexA('#ff9d4e',0));
+    ctx.fillStyle=g3; ctx.beginPath(); ctx.arc(x,y,rr*5,0,Math.PI*2); ctx.fill();
+  }
+  ctx.globalCompositeOperation='source-over';
   const hz=ctx.createLinearGradient(0,horizonY-H*0.14,0,horizonY+H*0.02);
   hz.addColorStop(0,hexA(theme.mtn.haze,0)); hz.addColorStop(1,hexA(theme.mtn.haze,.5));
   ctx.globalAlpha=1; ctx.fillStyle=hz; ctx.fillRect(0,horizonY-H*0.14,W,H*0.16);
@@ -758,7 +767,9 @@ function tintedTree(rel){
   const c=document.createElement('canvas');
   c.width=img.naturalWidth; c.height=img.naturalHeight;
   const g=c.getContext('2d');
+  if(rel!=='friend' && 'filter' in g){ g.filter='brightness(1.14) saturate(1.06)'; }
   g.drawImage(img,0,0);
+  if('filter' in g){ g.filter='none'; }
   g.globalCompositeOperation='source-atop';
   g.fillStyle = rel==='friend' ? 'rgba(20,110,70,.26)' : 'rgba(255,110,185,.30)';
   g.fillRect(0,0,c.width,c.height);
@@ -836,7 +847,7 @@ function ribbonPoints(){
 
 /* ============================ 投影 ============================ */
 function worldScale(){
-  return Math.min(H*0.285, W*0.50);
+  return H>W ? Math.min(H*0.340, W*0.62) : Math.min(H*0.285, W*0.50);
 }
 function project(x,y,z){
   const c=Math.cos(angle), s=Math.sin(angle);
@@ -1024,6 +1035,31 @@ function drawTreeBody(){
   ctx.stroke(); ctx.globalAlpha=1;
 }
 
+function drawTreeBase(ia){
+  const m=worldScale();
+  const bot=project(0,TREE.h/2,0);
+  const cx=treeMeta.cx, cy=bot.Y+6;
+  ctx.save();
+  ctx.globalCompositeOperation='lighter';
+  const rg=ctx.createRadialGradient(cx,cy,0,cx,cy,m*0.62);
+  rg.addColorStop(0,hexA(theme.mtn.snow,.30*ia));
+  rg.addColorStop(.45,hexA(theme.lake.shine,.14*ia));
+  rg.addColorStop(1,hexA(theme.lake.shine,0));
+  ctx.fillStyle=rg;
+  ctx.beginPath(); ctx.ellipse(cx,cy,m*0.60,m*0.115,0,0,Math.PI*2); ctx.fill();
+  /* 雪坡上的碎雪 */
+  for(let i=0;i<70;i++){
+    const a=rand(0,Math.PI*2), r=Math.pow(Math.random(),.6);
+    const x=cx+Math.cos(a)*m*0.60*r, y=cy+Math.sin(a)*m*0.13*r;
+    const al=.18+.42*Math.random();
+    ctx.globalAlpha=al*ia;
+    ctx.fillStyle=hexA(theme.mtn.snow,1);
+    ctx.beginPath(); ctx.arc(x,y,rand(.5,1.5),0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.globalAlpha=1;
+}
+
 function drawTreeReflection(ia){
   const img=tintedTree(theme.rel);
   if(!img||ia<=0.05) return;
@@ -1033,7 +1069,7 @@ function drawTreeReflection(ia){
   const wpx=hpx*iw/ih;
   ctx.save();
   ctx.beginPath(); ctx.rect(0,H*0.862,W,H*0.138); ctx.clip();
-  ctx.globalAlpha=0.26*ia;
+  ctx.globalAlpha=0.34*ia;
   ctx.translate(treeMeta.cx, bot.Y+2);
   ctx.scale(1,-0.52);
   ctx.drawImage(img,-wpx/2,-hpx,wpx,hpx);
@@ -1056,6 +1092,10 @@ function drawTreeImage(el,ia){
   ctx.rotate(rot);
   ctx.scale(0.995+0.005*Math.cos(angle*1.7),1);
   ctx.drawImage(img,-wpx/2,-hpx/2,wpx,hpx);
+  ctx.globalCompositeOperation='lighter';
+  ctx.globalAlpha=ia*(theme.rel==='friend'?0.24:0.32);
+  ctx.drawImage(img,-wpx/2,-hpx/2,wpx,hpx);
+  ctx.globalCompositeOperation='source-over';
   ctx.restore();
   ctx.globalAlpha=1;
 }
@@ -1275,8 +1315,9 @@ function drawTopIcon(time){
 
 function drawGift(){
   const fade=1-scatter;
-  if(fade<=0.02)return;
+  if(fade<=0.02||W<720)return;
   const g=project(0,TREE.h/2,0);
+  g.X-=W*0.305;
   const gw=48*g.pr, gh=34*g.pr, gy=g.Y-gh/2;
   const glow=ctx.createRadialGradient(g.X,g.Y+6,0,g.X,g.Y+6,60*g.pr);
   glow.addColorStop(0,theme.glow);
@@ -1327,6 +1368,7 @@ function loop(ts){
   if(treeImgAlpha<0.35) drawTreeBody();
   drawTreeImage(elapsed,treeImgAlpha);
   drawTree(elapsed,time);
+  if(treeImgAlpha>0.05) drawTreeBase(treeImgAlpha);
   if(phaseAt(elapsed)>=1 && treeImgAlpha<0.35){ drawRibbon(time); drawOrnaments(elapsed,time); }
   if(phaseAt(elapsed)>=2){ drawTopIcon(time); drawGift(); }
   drawSparks();
@@ -1351,7 +1393,7 @@ function resize(){
   canvas.width=W*DPR; canvas.height=H*DPR;
   canvas.style.width=W+'px'; canvas.style.height=H+'px';
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  treeMeta={cx:W*(H>W?0.5:0.335), cy:H*(H>W?0.455:0.545)};
+  treeMeta={cx:W*0.5, cy:H*0.578};
   buildStars(); buildTree(); buildOrnaments(); buildPeaks();
 }
 window.addEventListener('resize',resize);
@@ -1380,7 +1422,20 @@ canvas.addEventListener('pointerup',release);
 canvas.addEventListener('pointercancel',release);
 canvas.addEventListener('lostpointercapture',release);
 
-canvas.addEventListener('click',e=>{ if(moved)return; burst(e.clientX,e.clientY); });
+function meteorShower(){
+  for(let i=0;i<10;i++){
+    const ang=Math.PI*0.74+rand(-.13,.13), sp=rand(620,1280);
+    meteors.push({x:rand(W*0.06,W*1.18), y:rand(-H*0.26,H*0.22),
+      vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
+      len:rand(H*0.18,H*0.36), life:1, decay:rand(.28,.52), w:rand(1.4,3.1)});
+  }
+}
+canvas.addEventListener('click',e=>{
+  if(moved)return;
+  const tp=project(0,1,0);
+  if(Math.hypot(e.clientX-tp.X,e.clientY-tp.Y)<95){ meteorShower(); burst(e.clientX,e.clientY); return; }
+  burst(e.clientX,e.clientY);
+});
 
 document.getElementById('scatterBtn').addEventListener('click',()=>{
   target=target?0:1;
@@ -1400,12 +1455,16 @@ function paintCouples(){
   drawCouple(document.getElementById('cvCard'));
 }
 
-document.getElementById('startBtn').addEventListener('click',()=>{
-  started=true; startAt=performance.now()/1000;
-  initAudio();
-  document.getElementById('veil').classList.add('hide');
+function beginScene(){
+  if(started) return;
+  started=true;
+  startAt=performance.now()/1000-(T.form+2.4);   /* 直接进入成型后的场景，无开场动画 */
   document.getElementById('shareBar').classList.add('show');
-});
+  document.getElementById('card').classList.add('show');
+  initAudio();
+  document.addEventListener('pointerdown',()=>{ if(!musicOn) startMusic(); },{once:true});
+  setTimeout(()=>{ const h=document.getElementById('hint'); if(h) h.style.opacity='0'; },9000);
+}
 document.getElementById('envBtn').addEventListener('click',e=>{ e.stopPropagation(); openLetter(); });
 document.getElementById('letterOv').addEventListener('click',e=>{
   if(e.target.id==='letterOv'||e.target.closest('.letterFold')) closeLetter();
@@ -1475,7 +1534,6 @@ function applyTheme(cfg){
     : lines.map(p=>'<p>'+p.replace(/[<>&]/g,'')+'</p>').join('');
   setupLetter(name, msg, LONG);
   document.querySelector('#photo .quote').innerHTML=theme.cardQuote;
-  document.getElementById('veil').querySelector('.sub').textContent=theme.sub;
   document.querySelector('.brand').textContent=theme.brand;
   document.querySelector('.mb-dancer').textContent=theme.rel==='friend'?'★':'❄';
 
@@ -1495,10 +1553,10 @@ function applyTheme(cfg){
 
   // 重建设定粒子与画像
   buildStars(); buildTree(); buildOrnaments(); buildPeaks(); paintCouples();
-  document.getElementById('veil').classList.remove('hide');
+  beginScene();
 }
 
-function showSetup(){ document.getElementById('setup').classList.remove('hide'); document.getElementById('veil').classList.add('hide'); }
+function showSetup(){ document.getElementById('setup').classList.remove('hide'); }
 function hideSetup(){ document.getElementById('setup').classList.add('hide'); }
 
 /* 分享 */
